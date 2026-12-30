@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Captured — Zepeto</title>
+<style>
+body{font-family:sans-serif;background:#0f0f17;color:#e8e8f0;padding:16px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px;border-bottom:1px solid #222;text-align:left;word-break:break-all}
+.cred{color:#a78bfa}.pass{color:#f472b6}
+.empty{text-align:center;color:#666;padding:30px 0}
+</style>
+</head>
+<body>
+<h1>Captured Credentials</h1>
+<table><thead><tr><th>Waktu</th><th>IP</th><th>User</th><th>Pass</th></tr></thead>
+<tbody id="tbody"><tr><td colspan="4" class="empty">Belum ada yang masuk...</td></tr></tbody></table>
+<script>
+async function r(){
+const d=await (await fetch('/api/creds')).json();
+const t=document.getElementById('tbody');
+t.innerHTML=d.map(c=>`<tr><td>${c.time}</td><td>${c.ip}</td><td class="cred">${c.username}</td><td class="pass">${c.password}</td></tr>`).join('');
+}
+setInterval(r,5000);r();
+</script>
+</body>
+</html>
